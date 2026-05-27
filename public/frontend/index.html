@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Informacion - Colegio</title>
+    <link rel="stylesheet" href="../CSS/Styles.CSS">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Mi Colegio</h2>
+        <ul>
+            <li><a href="#" onclick="mostrarVista('vista-dashboard')">Inicio</a></li>
+            <li><a href="#" onclick="mostrarVista('vista-listar-materias')">Mod. Materias</a></li>
+            <li id="menu-personal" style="display: none;"><a href="#" onclick="mostrarVista('vista-listar-personal')">Mod. Personal</a></li>
+            <li id="menu-asignaturas" style="display: none;"><a href="#" onclick="mostrarVista('vista-listar-asignaturas')">Mod. Asignaturas</a></li>
+            <li id="menu-notas" style="display: none;"><a href="#" onclick="mostrarVista('vista-listar-notas')">Mod. Notas</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenido-principal">
+
+        <section id="vista-dashboard" class="vista">
+            <h1>Bienvenido al Sistema de Gestion Escolar</h1>
+            <p>Sigue estos pasos para configurar tu colegio desde cero:</p>
+            
+            <div class="tarjetas-pasos">
+                <div class="tarjeta" onclick="mostrarVista('vista-listar-materias')">
+                    <h3>Paso 1: Materias</h3>
+                    <p>Registra las areas de conocimiento.</p>
+                </div>
+                <div class="tarjeta inactivo" id="tarjeta-paso-2">
+                    <h3>Paso 2: Personal</h3>
+                    <p>Agrega los alumnos y profesores.</p>
+                </div>
+                <div class="tarjeta inactivo" id="tarjeta-paso-3">
+                    <h3>Paso 3: Asignaturas</h3>
+                    <p>Asocia quien dicta que y a quien.</p>
+                </div>
+                <div class="tarjeta inactivo" id="tarjeta-paso-4">
+                    <h3>Paso 4: Notas</h3>
+                    <p>Digita las calificaciones finales.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-listar-materias" class="vista" style="display: none;">
+            <h1>Listado de Materias</h1>
+            <button class="btn-primario" onclick="mostrarVista('vista-registrar-materia')">+ Nueva Materia</button>
+            <table class="tabla-datos">
+                <thead><tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr></thead>
+                <tbody id="tbody-materias"></tbody>
+            </table>
+        </section>
+
+        <section id="vista-registrar-materia" class="vista" style="display: none;">
+            <h1>Gestionar Materia</h1>
+            <button class="btn-secundario" onclick="mostrarVista('vista-listar-materias')">Volver</button>
+            <form id="form-materia" onsubmit="guardarMateria(event)" class="formulario">
+                <input type="hidden" id="materia-id">
+                <div class="grupo-form">
+                    <label>Nombre:</label>
+                    <input type="text" id="materia-nombre" required>
+                </div>
+                <button type="submit" class="btn-guardar">Guardar</button>
+            </form>
+        </section>
+
+        <section id="vista-listar-personal" class="vista" style="display: none;">
+            <h1>Gestion de Personal</h1>
+            <div class="contenedor-split">
+                <div class="columna-split">
+                    <h2>Estudiantes</h2>
+                    <button class="btn-primario" onclick="mostrarVista('vista-registrar-estudiante')">+ Nuevo Estudiante</button>
+                    <table class="tabla-datos">
+                        <thead><tr><th>Doc</th><th>Nombre</th><th>Acciones</th></tr></thead>
+                        <tbody id="tbody-estudiantes"></tbody>
+                    </table>
+                </div>
+                <div class="columna-split">
+                    <h2>Profesores</h2>
+                    <button class="btn-primario" onclick="mostrarVista('vista-registrar-profesor')">+ Nuevo Profesor</button>
+                    <table class="tabla-datos">
+                        <thead><tr><th>Doc</th><th>Nombre</th><th>Acciones</th></tr></thead>
+                        <tbody id="tbody-profesores"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-registrar-estudiante" class="vista" style="display: none;">
+            <h1>Gestionar Estudiante</h1>
+            <button class="btn-secundario" onclick="mostrarVista('vista-listar-personal')">Volver</button>
+            <form id="form-estudiante" onsubmit="guardarEstudiante(event)" class="formulario">
+                <input type="hidden" id="estudiante-id">
+                <div class="grupo-form"><label>Documento:</label><input type="text" id="estudiante-doc" required></div>
+                <div class="grupo-form"><label>Nombre:</label><input type="text" id="estudiante-nombre" required></div>
+                <div class="grupo-form"><label>Apellido:</label><input type="text" id="estudiante-apellido" required></div>
+                <button type="submit" class="btn-guardar">Guardar</button>
+            </form>
+        </section>
+
+        <section id="vista-registrar-profesor" class="vista" style="display: none;">
+            <h1>Gestionar Profesor</h1>
+            <button class="btn-secundario" onclick="mostrarVista('vista-listar-personal')">Volver</button>
+            <form id="form-profesor" onsubmit="guardarProfesor(event)" class="formulario">
+                <input type="hidden" id="profesor-id">
+                <div class="grupo-form"><label>Documento:</label><input type="text" id="profesor-doc" required></div>
+                <div class="grupo-form"><label>Nombre:</label><input type="text" id="profesor-nombre" required></div>
+                <div class="grupo-form"><label>Apellido:</label><input type="text" id="profesor-apellido" required></div>
+                <button type="submit" class="btn-guardar">Guardar</button>
+            </form>
+        </section>
+
+        <section id="vista-listar-asignaturas" class="vista" style="display: none;">
+            <h1>Listado de Asignaturas</h1>
+            <button class="btn-primario" onclick="mostrarVista('vista-registrar-asignatura')">+ Nueva Asignatura</button>
+            <table class="tabla-datos">
+                <thead><tr><th>ID</th><th>Materia</th><th>Profesor</th><th>Estudiante</th><th>Acciones</th></tr></thead>
+                <tbody id="tbody-asignaturas"></tbody>
+            </table>
+        </section>
+
+        <section id="vista-registrar-asignatura" class="vista" style="display: none;">
+            <h1>Crear Asignatura</h1>
+            <button class="btn-secundario" onclick="mostrarVista('vista-listar-asignaturas')">Volver</button>
+            <form id="form-asignatura" onsubmit="guardarAsignatura(event)" class="formulario">
+                <div class="grupo-form">
+                    <label>Materia:</label>
+                    <select id="asig-materia" required></select>
+                </div>
+                <div class="grupo-form">
+                    <label>Profesor:</label>
+                    <select id="asig-profesor" required></select>
+                </div>
+                <div class="grupo-form">
+                    <label>Estudiante:</label>
+                    <select id="asig-estudiante" required></select>
+                </div>
+                <button type="submit" class="btn-guardar">Guardar Asociacion</button>
+            </form>
+        </section>
+
+        <section id="vista-listar-notas" class="vista" style="display: none;">
+            <h1>Listado de Notas</h1>
+            <button class="btn-primario" onclick="mostrarVista('vista-registrar-nota')">+ Registrar Nota</button>
+            <table class="tabla-datos">
+                <thead><tr><th>Materia</th><th>Estudiante</th><th>Nota</th><th>Acciones</th></tr></thead>
+                <tbody id="tbody-notas"></tbody>
+            </table>
+        </section>
+
+        <section id="vista-registrar-nota" class="vista" style="display: none;">
+            <h1>Gestionar Nota</h1>
+            <button class="btn-secundario" onclick="mostrarVista('vista-listar-notas')">Volver</button>
+            <form id="form-nota" onsubmit="guardarNota(event)" class="formulario">
+                <input type="hidden" id="nota-id">
+                <div class="grupo-form">
+                    <label>Asignatura (Materia - Estudiante):</label>
+                    <select id="nota-asignatura" required></select>
+                </div>
+                <div class="grupo-form">
+                    <label>Valor de la Nota (Ej: 4.5):</label>
+                    <input type="number" step="0.1" min="0" max="5" id="nota-valor" required>
+                </div>
+                <button type="submit" class="btn-guardar">Guardar Nota</button>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>          

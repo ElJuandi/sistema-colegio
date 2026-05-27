@@ -1,0 +1,198 @@
+/* --- RESET GENERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+/* --- BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px 0;
+    position: fixed;
+    height: 100%;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li a {
+    display: block;
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background-color: #34495e;
+    color: white;
+    border-left: 4px solid #3498db;
+}
+
+/* --- AREA PRINCIPAL --- */
+.contenido-principal {
+    margin-left: 250px;
+    padding: 40px;
+    width: calc(100% - 250px);
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* --- TARJETAS DEL DASHBOARD (ASISTENTE) --- */
+.tarjetas-pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+    border-top: 4px solid #3498db;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta.inactivo {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-top: 4px solid #95a5a6;
+}
+
+/* --- TABLAS --- */
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.tabla-datos th, .tabla-datos td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-datos th {
+    background-color: #34495e;
+    color: white;
+}
+
+/* --- FORMULARIOS --- */
+.formulario {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.grupo-form {
+    margin-bottom: 20px;
+}
+
+.grupo-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.grupo-form input, .grupo-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* --- BOTONES --- */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-primario, .btn-guardar {
+    background-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-primario:hover, .btn-guardar:hover {
+    background-color: #27ae60;
+}
+
+.btn-secundario {
+    background-color: #95a5a6;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.tabla-datos button {
+    background-color: #3498db;
+    color: white;
+    margin-right: 5px;
+}
+
+.tabla-datos button:last-child {
+    background-color: #e74c3c;
+}
+
+/* --- DIVISION DE PANTALLA (SPLIT) --- */
+.contenedor-split {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.columna-split {
+    flex: 1;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.columna-split h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
